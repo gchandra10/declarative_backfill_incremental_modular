@@ -1,0 +1,23 @@
+resources:
+  pipelines:
+    poc3_backfill_incremental_modular:
+      name: poc3_backfill_incremental_modular
+      configuration:
+        "pipeline.backfill_chunk_days": "1"
+        "pipeline.backfill_end_date": "2026-05-10"
+        "pipeline.backfill_mode": "N"
+        "pipeline.backfill_start_date": "2026-05-08"
+        "pipeline.orders_cdf_start_version": "1"
+        "pipeline.payments_cdf_start_version": "1"
+        "pipeline.run_mode": "INCREMENTAL"
+      libraries:
+        - glob:
+            include: ../src/transformations/**
+      catalog: ganny_chan_serverless_catalog
+      channel: CURRENT
+      continuous: false
+      environment: {}
+      photon: true
+      root_path: ../src
+      schema: mastercard_demo
+      serverless: true

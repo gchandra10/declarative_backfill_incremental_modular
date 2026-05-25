@@ -1,0 +1,34 @@
+bundle:
+  name: poc3_backfill_incremental_modular
+  uuid: 6c094ae1-8028-42ae-9683-2487494e8c37
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fevm-ganny-chan-serverless.cloud.databricks.com
+    variables:
+      catalog: main
+      schema: default
+  prod:
+    mode: production
+    workspace:
+      host: https://fevm-ganny-chan-serverless.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: main
+      schema: prod
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE
