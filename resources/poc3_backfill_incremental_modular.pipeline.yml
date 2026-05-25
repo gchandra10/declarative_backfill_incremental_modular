@@ -13,11 +13,15 @@ resources:
       libraries:
         - glob:
             include: ../src/transformations/**
-      catalog: ganny_chan_serverless_catalog
+      catalog: main
       channel: CURRENT
       continuous: false
       environment: {}
       photon: true
       root_path: ../src
-      schema: mastercard_demo
+      schema: default
       serverless: true
+      event_log:
+        name: poc3_backfill_incremental_eventlog
+        schema: default
+        catalog: main
